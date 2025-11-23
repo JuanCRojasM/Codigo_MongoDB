@@ -1,1 +1,57 @@
 Inserción de Documentos
+{
+  "id": "TEST123",
+  "asins": "B00TEST001",
+  "brand": "Marca Demo",
+  "categories": "Prueba,Productos",
+  "prices": {
+    "amountMax": 199.99,
+    "amountMin": 150.00
+  },
+  "reviews": {
+    "rating": 5,
+    "text": "Excelente producto.",
+    "userCity": "Bogotá"
+  }
+}
+
+Selección (Find)
+{ "brand": "Amazon" }
+{ "asins": "B00QJDU3KY" }
+{ "reviews.rating": { "$gte": 4 } }
+
+Actualización de documentos (UPDATE)
+db.items.updateOne(
+  { "asins": "B00QJDU3KY" },
+  { $set: { "brand": "Amazon Oficial" } }
+)
+
+Eliminación de documentos (DELETE)
+db.items.deleteOne({ "id": "TEST123" })
+
+Consultas con filtros y operadores
+{
+  "$or": [
+    { "reviews.rating": 1 },
+    { "reviews.rating": 5 }
+  ]
+}
+
+AGREGACIONES
+Contar productos totales
+[
+  { "$count": "total_productos" }
+]
+
+Promedio de rating
+[
+  { "$match": { "reviews.rating": { "$ne": null } } },
+  { "$group": { "_id": null, "promedio_rating": { "$avg": "$reviews.rating" } } }
+]
+
+Top 5 productos mejor calificados
+[
+  { "$match": { "reviews.rating": { "$gte": 4 } } },
+  { "$sort": { "reviews.rating": -1 } },
+  { "$limit": 5 }
+]
